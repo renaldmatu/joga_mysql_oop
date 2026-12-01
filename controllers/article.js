@@ -31,6 +31,23 @@ class articleController {
             article: {id: articleId, ...newArticle}
         })
     }
+
+    async updateArticle(req, res) {
+        const updatedArticle = {
+            name: req.body.name,
+            slug: req.body.slug,
+            image: req.body.image,
+            body: req.body.body,
+            published: new Date().toISOString().slice(0, 19).replace('T', ' '),
+            author_id: req.body.author_id
+        }
+        const affectedRows = await articleModel.update(req.params.id, updatedArticle)
+        res.status(201).json({
+            message: `updated article with id ${req.params.id}`,
+            affectedRows: affectedRows,
+            article: {id: req.params.id, ...updatedArticle}
+        })
+    }
 }
 
 module.exports = articleController
